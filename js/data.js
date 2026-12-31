@@ -83,6 +83,7 @@ const SITE_DATA = {
       image: assetUrl('fake-redstone.png'),
       visual: '', // 项目大图待制作，暂留空
       title: 'showcase.item3.title',
+      desc: 'showcase.item3.desc',
       tags: ["showcase.item3.tag"],
       link: 'https://modrinth.com/mod/fake-redstone'
     }
