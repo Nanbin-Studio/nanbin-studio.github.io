@@ -28,6 +28,7 @@ var I18N_LANGS = [
 var i18nLang = null;
 var i18nDict = {};
 var i18nReady = false; // true once any language file has loaded successfully
+var I18N_VERSION = '2'; // bump when language/*.json changes so browsers skip stale cache
 
 /* Translate: t('hero.slide.aria', { i: 2 }) */
 window.t = function (id, params) {
@@ -88,7 +89,7 @@ function i18nDetect() {
    - Switch fails after a successful load: keep the current language and dict,
      fire "i18n:error" only - no state change, no re-render. */
 function i18nLoad(lang, eventName) {
-  fetch('language/' + lang + '.json')
+  fetch('language/' + lang + '.json?v=' + I18N_VERSION)
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
