@@ -98,7 +98,8 @@ function renderDynamic() {
         }).join('') + '</div>'
       : '';
     var visual = s.visual
-      ? '<img src="' + s.visual + '" alt="' + title + '" loading="lazy">'
+      ? '<img src="' + s.visual + '" alt="' + title + '"' +
+        (s.visualAsset ? ' data-asset="' + s.visualAsset + '"' : '') + ' loading="lazy">'
       : '';
     var inner =
       '<div class="showcase-info">' + mark +
@@ -116,7 +117,7 @@ function renderDynamic() {
   var footerGrid = document.getElementById('footerGrid');
   var footerBrandHtml =
     '<div class="footer-brand">' +
-      '<a href="#" class="navbar-logo"><span class="logo-icon"><img src="' + assetUrl('logo.png') + '" data-asset="logo.png" alt="Nanbin Studio 图标"></span><span>Nanbin Studio</span></a>' +
+      '<a href="#" class="navbar-logo"><span class="logo-icon"><img src="' + assetUrl('logo.svg') + '" data-asset="logo.svg" alt="Nanbin Studio 图标"></span><span>Nanbin Studio</span></a>' +
       '<p>' + window.t(D.footer.desc) + '</p>' +
     '</div>';
   var footerColsHtml = (D.footer.cols || []).map(function (col) {

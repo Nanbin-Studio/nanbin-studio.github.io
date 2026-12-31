@@ -63,7 +63,8 @@ const SITE_DATA = {
     {
       asset: 'mtr-logo.png',
       image: assetUrl('mtr-logo.png'),
-      visual: '', // 真实 Wiki 页面 / 线路图截图；暂无则留空
+      visual: assetUrl('showcase-wiki.webp'),
+      visualAsset: 'showcase-wiki.webp',
       title: 'showcase.item1.title',
       desc: 'showcase.item1.desc',
       tags: ["showcase.item1.tag"],
@@ -72,7 +73,8 @@ const SITE_DATA = {
     {
       asset: 'lmtr.png',
       image: assetUrl('lmtr.png'),
-      visual: '', // 项目大图待制作，暂留空
+      visual: assetUrl('showcase-lmtr.webp'),
+      visualAsset: 'showcase-lmtr.webp',
       title: 'showcase.item2.title',
       desc: 'showcase.item2.desc',
       tags: ["showcase.item2.tag"],
@@ -81,7 +83,8 @@ const SITE_DATA = {
     {
       asset: 'fake-redstone.png',
       image: assetUrl('fake-redstone.png'),
-      visual: '', // 项目大图待制作，暂留空
+      visual: assetUrl('showcase-fake-redstone.webp'),
+      visualAsset: 'showcase-fake-redstone.webp',
       title: 'showcase.item3.title',
       desc: 'showcase.item3.desc',
       tags: ["showcase.item3.tag"],
