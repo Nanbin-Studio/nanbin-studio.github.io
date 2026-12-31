@@ -6,6 +6,21 @@
 
 'use strict';
 
+/* ---- Image delivery: multiple gh-proxy mirrors, local repo file as final fallback ---- */
+const ASSET_RAW_BASE = 'https://raw.githubusercontent.com/Nanbin-Studio/nanbin-studio.github.io/main/assets/images/';
+const ASSET_PROXIES = [
+  'https://gh-proxy.com/',
+  'https://ghproxy.net/',
+  'https://gh-proxy.org/',
+  'https://ghfast.top/'
+];
+
+function assetUrl(name, step) {
+  var i = step || 0;
+  if (i >= ASSET_PROXIES.length) return 'assets/images/' + name;
+  return ASSET_PROXIES[i] + ASSET_RAW_BASE + name;
+}
+
 const SITE_DATA = {
   /* ---- Hero carousel ---- */
   carousel: [
@@ -17,7 +32,8 @@ const SITE_DATA = {
       btnLink: 'https://modrinth.com/mod/nanbin-create-mod',
       btn2Text: 'hero.s1.btn2',
       btn2Link: 'https://github.com/LIEH-SAD/Nanbin-Create-Mod',
-      image: 'https://chn.picui.cn/13471/2026/11/29/6b0be66bd5f95.png'
+      asset: 'slide-1.png',
+      image: assetUrl('slide-1.png')
     },
     {
       badge: 'hero.s2.badge',
@@ -27,7 +43,8 @@ const SITE_DATA = {
       btnLink: 'https://modrinth.com/mod/verdant-harvest',
       btn2Text: 'hero.s2.btn2',
       btn2Link: 'https://github.com/LIEH-SAD/Verdant-Harvest',
-      image: 'https://chn.picui.cn/13471/2026/11/29/6b0bde5209d5c.png'
+      asset: 'slide-2.png',
+      image: assetUrl('slide-2.png')
     },
     {
       badge: 'hero.s3.badge',
@@ -37,19 +54,22 @@ const SITE_DATA = {
       btnLink: 'https://1827870760.share.123pan.cn/123pan/PKCujv-cue4h',
       btn2Text: 'hero.s3.btn2',
       btn2Link: 'https://afdian.com/a/sadliehbilibili',
-      image: 'https://free.picui.cn/free/2026/07/08/6a4da2b66ac38.png'
+      asset: 'slide-3.png',
+      image: assetUrl('slide-3.png')
     }
   ],
 
-showcases: [
-  {
-    image: 'https://minecrafttransitrailway.com/assets/img/logo.png',
-    title: 'showcase.item1.title',
-    desc: 'showcase.item1.desc',
-    tags: ["showcase.item1.tag"],
-    link: 'https://lieh-sad.github.io/Minecraft-Transit-Railway-Wiki'
-  }
-],
+  showcases: [
+    {
+      asset: 'mtr-logo.png',
+      image: assetUrl('mtr-logo.png'),
+      visual: '', // 真实 Wiki 页面 / 线路图截图；暂无则留空
+      title: 'showcase.item1.title',
+      desc: 'showcase.item1.desc',
+      tags: ["showcase.item1.tag"],
+      link: 'https://lieh-sad.github.io/Minecraft-Transit-Railway-Wiki'
+    }
+  ],
 
   /* ---- Footer ---- */
   footer: {
