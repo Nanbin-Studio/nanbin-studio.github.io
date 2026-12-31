@@ -68,6 +68,23 @@ const SITE_DATA = {
       desc: 'showcase.item1.desc',
       tags: ["showcase.item1.tag"],
       link: 'https://lieh-sad.github.io/Minecraft-Transit-Railway-Wiki'
+    },
+    {
+      asset: 'lmtr.png',
+      image: assetUrl('lmtr.png'),
+      visual: '', // 项目大图待制作，暂留空
+      title: 'showcase.item2.title',
+      desc: 'showcase.item2.desc',
+      tags: ["showcase.item2.tag"],
+      link: 'https://modrinth.com/mod/lmtr'
+    },
+    {
+      asset: 'fake-redstone.png',
+      image: assetUrl('fake-redstone.png'),
+      visual: '', // 项目大图待制作，暂留空
+      title: 'showcase.item3.title',
+      tags: ["showcase.item3.tag"],
+      link: 'https://modrinth.com/mod/fake-redstone'
     }
   ],
 

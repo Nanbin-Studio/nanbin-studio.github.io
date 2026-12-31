@@ -35,6 +35,11 @@
   "showcase.item1.title": "Wiki de la réseau de train Minecraft Minecraft",
   "showcase.item1.desc": "Un système de train Minecraft qui fournit des informations de transport réelles et des méthodes de transport conviviale.",
   "showcase.item1.tag": "MTR",
+  "showcase.item2.title": "LMTR",
+  "showcase.item2.desc": "Un projet dérivé basé sur NeoMTR qui apporte Auto Vehicle et davantage de fonctionnalités à Minecraft 26.1.2.",
+  "showcase.item2.tag": "MTR",
+  "showcase.item3.title": "Fake RedStone",
+  "showcase.item3.tag": "Redstone",
 
   "footer.desc": "Réinventer l'expérience numérique par la créativité et la technologie. Nanbin Studio — studio créatif dédié à la création de valeur durable pour les marques.",
   "footer.col.about": "À propos",

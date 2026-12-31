@@ -35,6 +35,11 @@
   "showcase.item1.title": "Minecraft Transit Railway Wiki",
   "showcase.item1.desc": "Minecraft Transit Railway System 提供即時的交通資訊與方便的交通方法。",
   "showcase.item1.tag": "MTR",
+  "showcase.item2.title": "LMTR",
+  "showcase.item2.desc": "基於 NeoMTR 的衍生專案，為 Minecraft 26.1.2 帶來自動車輛與更多擴充功能。",
+  "showcase.item2.tag": "MTR",
+  "showcase.item3.title": "Fake RedStone",
+  "showcase.item3.tag": "Redstone",
 
   "footer.desc": "用創意與科技重塑數位體驗。Nanbin Studio — 南濱創意工作室，致力於為品牌創造持久的價值。",
   "footer.col.about": "關於",

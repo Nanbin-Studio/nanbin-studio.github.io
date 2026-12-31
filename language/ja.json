@@ -35,6 +35,11 @@
   "showcase.item1.title": "Minecraft Transit Railway Wiki",
   "showcase.item1.desc": "Minecraft Transit Railway System は、リアルタイムの交通情報と便利な交通方法を提供します。",
   "showcase.item1.tag": "MTR",
+  "showcase.item2.title": "LMTR",
+  "showcase.item2.desc": "NeoMTR をベースにした派生プロジェクトで、Minecraft 26.1.2 に自動車両などの機能を追加します。",
+  "showcase.item2.tag": "MTR",
+  "showcase.item3.title": "Fake RedStone",
+  "showcase.item3.tag": "Redstone",
 
   "footer.desc": "クリエイティビティとテクノロジーでデジタル体験を再構築する。Nanbin Studio — 南浜クリエイティブスタジオは、ブランドに持続的な価値を創造します。",
   "footer.col.about": "About",

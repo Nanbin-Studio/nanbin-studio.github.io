@@ -35,6 +35,11 @@
   "showcase.item1.title": "我的世界铁路Wiki",
   "showcase.item1.desc": "一个基于 Minecraft 的铁路系统，为玩家提供实时交通信息和便捷的交通方式。",
   "showcase.item1.tag": "MTR",
+  "showcase.item2.title": "LMTR",
+  "showcase.item2.desc": "基于 NeoMTR 的衍生项目，为 Minecraft 26.1.2 带来自动车辆与更多扩展功能。",
+  "showcase.item2.tag": "MTR",
+  "showcase.item3.title": "Fake RedStone",
+  "showcase.item3.tag": "Redstone",
 
   "footer.desc": "用创意与科技重塑数字体验。Nanbin Studio — 南滨创意工作室，致力于为品牌创造持久的价值。",
   "footer.col.about": "关于",
