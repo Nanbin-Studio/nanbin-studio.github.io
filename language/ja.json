@@ -47,7 +47,7 @@
   "review.desc": "Nanbin Create Mod の 2026 年度ショーケース映像。7 つの章を 1 本に。細部を噛みしめ、次の駅へレールを敷く。",
   "review.stat.commits": "コミット",
   "review.stat.added": "行追加",
-  "review.stat.net": "純増行",
+  "review.stat.removed": "純減行",
   "review.note": "ファンメイド作品です。音楽と歌詞の権利は各権利者に帰属します。",
   "review.play": "再生",
   "review.replay": "もう一度再生",

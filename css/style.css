@@ -615,6 +615,10 @@ body.review-open .navbar { margin-right: var(--review-sbw, 0px); }
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
 }
 .review-stat dt { font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+/* Stat value colors: commits navy, additions green, net removals red */
+.review-stat--commits dd { color: #142F80; }
+.review-stat--added dd { color: #00853F; }
+.review-stat--removed dd { color: #D7181F; }
 .review-note { margin-top: 16px; font-size: 12px; line-height: 1.65; color: var(--color-text-secondary); }
 
 /* ---- Fullscreen: player only, controls stay docked ---- */

@@ -47,7 +47,7 @@
   "review.desc": "Nanbin Create Mod의 2026 쇼케이스 영상, 일곱 챕터를 한 곡에. 디테일을 붙잡고, 다음 역까지 선로를 놓다.",
   "review.stat.commits": "커밋",
   "review.stat.added": "추가된 줄",
-  "review.stat.net": "순증 줄",
+  "review.stat.removed": "순감 줄",
   "review.note": "팬메이드 영상입니다. 음악과 가사 권리는 각 권리자에게 있습니다.",
   "review.play": "재생",
   "review.replay": "다시 재생",

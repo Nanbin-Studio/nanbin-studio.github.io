@@ -47,7 +47,7 @@
   "review.desc": "Nanbin Create Mod 的 2026 年度展示片，七章一曲。把细节咬住，把轨道铺向下一站。",
   "review.stat.commits": "次提交",
   "review.stat.added": "行新增",
-  "review.stat.net": "行净增",
+  "review.stat.removed": "行净减",
   "review.note": "粉丝向展示片，音乐与歌词版权归原权利人所有。",
   "review.play": "播放",
   "review.replay": "重播",
