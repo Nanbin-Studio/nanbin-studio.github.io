@@ -1,37 +1,29 @@
 {
   "site.title": "Nanbinスタジオ",
   "site.desc": "Nanbin Studio（南浜スタジオ）— デジタルプロダクトデザイン、ブランド戦略、技術イノベーション。",
-
   "nav.showcase": "実績",
-
+  "nav.review": "2026 振り返り",
   "hero.prev": "前のスライド",
   "hero.next": "次のスライド",
   "hero.slide.aria": "スライド{i}",
-
   "showcase.tag": "ポートフォリオ",
   "showcase.title": "選りすぐりの実績",
   "showcase.desc": "一つひとつのプロジェクトが、私たちの品質への誓いです",
-
-  "footer.copyright": "© 2026 Nanbin Studio. All rights reserved.",
-
   "hero.s1.badge": "圧倒的クリエイティビティ",
   "hero.s1.title": "Mod「南浜クリエイト」<br><span class=\"highlight\">Nanbin Create Mod</span>",
   "hero.s1.desc": "ユーザー体験に基づく深い最適化",
   "hero.s1.btn1": "ダウンロード",
   "hero.s1.btn2": "オープンソース",
-
   "hero.s2.badge": "革新的開発",
   "hero.s2.title": "Mod「豊年」<br><span class=\"highlight\">Verdant Harvest</span>",
   "hero.s2.desc": "市場トレンドとユーザーニーズを深く洞察。",
   "hero.s2.btn1": "ダウンロード",
   "hero.s2.btn2": "ソースリポジトリ",
-
   "hero.s3.badge": "強力なテクノロジー",
   "hero.s3.title": "Nanbin PE システム<br><span class=\"highlight\">あなたを知り尽くした Windows PE</span>",
   "hero.s3.desc": "長年の技術の積み重ねで、高速・安定・使いやすい PE システムを。",
   "hero.s3.btn1": "ダウンロード",
   "hero.s3.btn2": "サポート",
-  
   "showcase.item1.title": "Minecraft Transit Railway Wiki",
   "showcase.item1.desc": "Minecraft Transit Railway System は、リアルタイムの交通情報と便利な交通方法を提供します。",
   "showcase.item1.tag": "MTR",
@@ -41,12 +33,29 @@
   "showcase.item3.title": "Fake RedStone",
   "showcase.item3.desc": "任意のブロックに偽装できます。",
   "showcase.item3.tag": "Redstone",
-
   "footer.desc": "クリエイティビティとテクノロジーでデジタル体験を再構築する。Nanbin Studio — 南浜クリエイティブスタジオは、ブランドに持続的な価値を創造します。",
   "footer.col.about": "About",
   "footer.col.contact": "お問い合わせ",
   "footer.about.intro": "スタジオ紹介",
   "footer.about.join": "採用情報",
   "footer.about.news": "ニュース",
-  "footer.about.privacy": "プライバシーポリシー"
+  "footer.about.privacy": "プライバシーポリシー",
+  "review.badge": "2026 IN REVIEW",
+  "review.title": "2026 年の振り返り",
+  "review.film": "BITE! 咬合力",
+  "review.filmSub": "NCM 2026 年度レールリポート",
+  "review.desc": "Nanbin Create Mod の 2026 年度ショーケース映像。7 つの章を 1 本に。細部を噛みしめ、次の駅へレールを敷く。",
+  "review.stat.commits": "コミット",
+  "review.stat.added": "行追加",
+  "review.stat.net": "純増行",
+  "review.note": "ファンメイド作品です。音楽と歌詞の権利は各権利者に帰属します。",
+  "review.play": "再生",
+  "review.replay": "もう一度再生",
+  "review.pause": "一時停止",
+  "review.mute": "ミュート",
+  "review.unmute": "ミュート解除",
+  "review.fullscreen": "全画面",
+  "review.close": "閉じる",
+  "review.seek": "再生位置",
+  "review.videoAria": "2026 年振り返り映像"
 }

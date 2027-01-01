@@ -1,37 +1,29 @@
 {
   "site.title": "Estudio Nanbin",
   "site.desc": "Nanbin Studio — Diseño de productos digitales, estrategia de marca e innovación tecnológica.",
-
   "nav.showcase": "Portafolio",
-
+  "nav.review": "Repaso 2026",
   "hero.prev": "Diapositiva anterior",
   "hero.next": "Diapositiva siguiente",
   "hero.slide.aria": "Diapositiva {i}",
-
   "showcase.tag": "Portafolio",
   "showcase.title": "Casos destacados",
   "showcase.desc": "Cada proyecto es nuestra promesa de calidad",
-
-  "footer.copyright": "© 2026 Nanbin Studio. Todos los derechos reservados.",
-
   "hero.s1.badge": "Creatividad sobresaliente",
   "hero.s1.title": "Mod «Nanbin Create»<br><span class=\"highlight\">Nanbin Create Mod</span>",
   "hero.s1.desc": "Optimización profunda basada en la experiencia de usuario",
   "hero.s1.btn1": "Descargar",
   "hero.s1.btn2": "Código abierto",
-
   "hero.s2.badge": "Desarrollo innovador",
   "hero.s2.title": "Mod «Verdant Harvest»<br><span class=\"highlight\">Verdant Harvest</span>",
   "hero.s2.desc": "Profunda percepción de las tendencias del mercado y las necesidades del usuario.",
   "hero.s2.btn1": "Descargar",
   "hero.s2.btn2": "Repositorio",
-
   "hero.s3.badge": "Tecnología sólida",
   "hero.s3.title": "Sistema Nanbin PE<br><span class=\"highlight\">Un Windows PE hecho para ti</span>",
   "hero.s3.desc": "Años de experiencia técnica para un sistema PE eficiente, estable y pensado para el usuario.",
   "hero.s3.btn1": "Descargar",
   "hero.s3.btn2": "Apóyanos",
-
   "showcase.item1.title": "Wiki de la red de tren de Minecraft",
   "showcase.item1.desc": "Un sistema de tren de Minecraft que proporciona información real-time de transporte y métodos convenientes de transporte.",
   "showcase.item1.tag": "MTR",
@@ -41,12 +33,29 @@
   "showcase.item3.title": "Fake RedStone",
   "showcase.item3.desc": "Se disfraza de cualquier bloque.",
   "showcase.item3.tag": "Redstone",
-
   "footer.desc": "Redefinimos la experiencia digital con creatividad y tecnología. Nanbin Studio — estudio creativo dedicado a generar valor duradero para las marcas.",
   "footer.col.about": "Acerca de",
   "footer.col.contact": "Contacto",
   "footer.about.intro": "Sobre el estudio",
   "footer.about.join": "Únete",
   "footer.about.news": "Noticias",
-  "footer.about.privacy": "Política de privacidad"
+  "footer.about.privacy": "Política de privacidad",
+  "review.badge": "2026 IN REVIEW",
+  "review.title": "Repaso del 2026",
+  "review.film": "BITE! 咬合力",
+  "review.filmSub": "Informe anual de vías NCM 2026",
+  "review.desc": "La pieza de muestra 2026 de Nanbin Create Mod: siete capítulos en un solo tema. Aférrate a cada detalle y tiende las vías hacia la próxima estación.",
+  "review.stat.commits": "Commits",
+  "review.stat.added": "Líneas añadidas",
+  "review.stat.net": "Líneas netas",
+  "review.note": "Pieza hecha por fans. Los derechos de la música y la letra pertenecen a sus titulares.",
+  "review.play": "Reproducir",
+  "review.replay": "Volver a reproducir",
+  "review.pause": "Pausar",
+  "review.mute": "Silenciar",
+  "review.unmute": "Activar sonido",
+  "review.fullscreen": "Pantalla completa",
+  "review.close": "Cerrar",
+  "review.seek": "Progreso de reproducción",
+  "review.videoAria": "Vídeo de repaso 2026"
 }

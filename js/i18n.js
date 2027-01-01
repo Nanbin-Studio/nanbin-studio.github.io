@@ -28,7 +28,7 @@ var I18N_LANGS = [
 var i18nLang = null;
 var i18nDict = {};
 var i18nReady = false; // true once any language file has loaded successfully
-var I18N_VERSION = '3'; // bump when language/*.json changes so browsers skip stale cache
+var I18N_VERSION = '4'; // bump when language/*.json changes so browsers skip stale cache
 
 /* Translate: t('hero.slide.aria', { i: 2 }) */
 window.t = function (id, params) {

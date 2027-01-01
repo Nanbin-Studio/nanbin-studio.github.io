@@ -384,3 +384,326 @@ if (window.i18nLang) firstRender();
 console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity and technology ',
   'background:#009E96;color:white;font-size:14px;font-weight:bold;padding:6px 10px;border-radius:4px 0 0 4px;',
   'background:#171C20;color:white;font-size:14px;padding:6px 10px;border-radius:0 4px 4px 0;');
+
+/* ============================================================
+   2026 Year in Review modal
+   - Opens from the navbar button, auto-opens once per session
+   - Renders the interactive "BITE!" HTML film in a same-origin iframe
+     (review/film/) and drives it through its NCMPlayer bridge
+   - Own control bar; in fullscreen it becomes a floating frosted-glass
+     bar that auto-hides while the film is playing
+   - Handles focus trap, Esc, scroll lock, fullscreen, language switches
+   ============================================================ */
+(function reviewModal() {
+  var modal = document.getElementById('reviewModal');
+  var dialog = document.getElementById('reviewDialog');
+  if (!modal || !dialog) return;
+
+  var frame = document.getElementById('reviewFrame');
+  var stage = document.getElementById('reviewStage');
+  var player = document.getElementById('reviewPlayer');
+  var loading = document.getElementById('reviewLoading');
+  var startBtn = document.getElementById('reviewStart');
+  var startText = document.getElementById('reviewStartText');
+  var toggleBtn = document.getElementById('reviewToggle');
+  var muteBtn = document.getElementById('reviewMute');
+  var fsBtn = document.getElementById('reviewFullscreen');
+  var seek = document.getElementById('reviewSeek');
+  var curEl = document.getElementById('reviewCurrent');
+  var durEl = document.getElementById('reviewDuration');
+  var openBtn = document.getElementById('reviewOpen');
+  var closeNodes = modal.querySelectorAll('[data-review-close]');
+
+  var CHAPTERS = [0, 17.49, 32.80, 43.67, 59.00, 77.86, 92.52, 119.02, 147.00];
+  var SEEN_KEY = 'ncm-review-2026-seen';
+  var FALLBACK = {
+    'review.play': '播放', 'review.replay': '重播', 'review.pause': '暂停',
+    'review.mute': '静音', 'review.unmute': '取消静音'
+  };
+  var lastFocus = null;
+  var closeTimer = null;
+  var fsIdleTimer = null;
+  var rafId = null;
+  var seeking = false;
+  var pendingPlay = false;
+  var autoTriggered = false;
+  var lastStateKey = '';
+
+  function label(key) {
+    var text = window.t ? window.t(key) : key;
+    return (text === key && FALLBACK[key]) ? FALLBACK[key] : text;
+  }
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ---- Bridge to the film inside the iframe ---- */
+  function getPlayer() {
+    try {
+      return (frame.contentWindow && frame.contentWindow.NCMPlayer) || null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function loadFilm() {
+    if (frame.getAttribute('src')) return;
+    if (loading) loading.hidden = false;
+    frame.src = frame.getAttribute('data-src');
+  }
+
+  frame.addEventListener('load', function () {
+    if (loading) loading.hidden = true;
+    syncAll(true);
+    if (pendingPlay) { pendingPlay = false; startFilm(); }
+  });
+
+  /* ---- Player state -> UI ---- */
+  function snapshot() {
+    var p = getPlayer();
+    if (!p) return null;
+    var dur = p.duration || 150.0167;
+    var t = p.getTime() || 0;
+    var started = !!p.isStarted();
+    var playing = !!p.isPlaying();
+    return {
+      dur: dur, t: t, started: started, playing: playing,
+      ended: started && !playing && t >= dur - 0.05,
+      muted: !!p.isMuted()
+    };
+  }
+
+  function renderState(s, force) {
+    if (!s) return;
+    var key = (s.started ? 's' : '-') + (s.playing ? 'p' : '-') + (s.ended ? 'e' : '-') + (s.muted ? 'm' : '-');
+    if (force || key !== lastStateKey) {
+      var stateChanged = key.slice(0, 3) !== lastStateKey.slice(0, 3);
+      lastStateKey = key;
+      stage.classList.toggle('started', s.started);
+      stage.classList.toggle('ended', s.ended);
+      toggleBtn.classList.toggle('is-playing', s.playing && !s.ended);
+      toggleBtn.setAttribute('aria-label', label(s.playing ? 'review.pause' : (s.ended ? 'review.replay' : 'review.play')));
+      var startKey = s.ended ? 'review.replay' : 'review.play';
+      startBtn.setAttribute('aria-label', label(startKey));
+      if (startText) startText.textContent = label(startKey);
+      muteBtn.classList.toggle('is-muted', s.muted);
+      muteBtn.setAttribute('aria-pressed', s.muted ? 'true' : 'false');
+      muteBtn.setAttribute('aria-label', label(s.muted ? 'review.unmute' : 'review.mute'));
+      if (stateChanged && isFullscreen()) wakeControls();
+    }
+    if (!seeking) {
+      var pct = s.started ? Math.min(100, (s.t / s.dur) * 100) : 0;
+      var pctText = pct.toFixed(2);
+      var pctCss = pctText + '%';
+      if (seek.style.getPropertyValue('--pct') !== pctCss) {
+        seek.value = pctText;
+        seek.style.setProperty('--pct', pctCss);
+      }
+    }
+    var curText = fmt(s.started ? s.t : 0);
+    if (curEl.textContent !== curText) curEl.textContent = curText;
+    var durText = fmt(s.dur);
+    if (durEl.textContent !== durText) durEl.textContent = durText;
+  }
+
+  function syncAll(force) {
+    renderState(snapshot(), force);
+  }
+
+  /* ---- Transport ---- */
+  function startFilm() {
+    var p = getPlayer();
+    if (!p) { pendingPlay = true; loadFilm(); return; }
+    if (!p.isStarted() || p.getTime() >= (p.duration || 150.0167) - 0.05) p.start(0);
+    else p.resume();
+    syncAll(true);
+  }
+
+  function togglePlay() {
+    var p = getPlayer();
+    if (!p) { pendingPlay = true; loadFilm(); return; }
+    if (!p.isStarted()) p.start(0);
+    else if (p.isPlaying()) p.pause();
+    else if (p.getTime() >= (p.duration || 150.0167) - 0.04) p.start(0);
+    else p.resume();
+    syncAll(true);
+  }
+
+  function seekFilm(t) {
+    var p = getPlayer();
+    if (!p) return;
+    p.seek(Math.max(0, Math.min((p.duration || 150.0167) - 0.02, t)));
+    syncAll(true);
+  }
+
+  function nudge(d) {
+    var p = getPlayer();
+    if (!p || !p.isStarted()) return;
+    seekFilm(p.getTime() + d);
+  }
+
+  /* ---- Frame loop while the modal is open ---- */
+  function loop() {
+    if (modal.hidden) return;
+    syncAll(false);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  /* ---- Open / close ---- */
+  function openReview(autoplay) {
+    if (!modal.hidden) return;
+    clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--review-sbw', Math.max(0, sbw) + 'px');
+    modal.hidden = false;
+    void modal.offsetWidth; // commit [hidden] removal before the open transition
+    modal.classList.add('open');
+    document.body.classList.add('review-open');
+    dialog.focus({ preventScroll: true });
+    loadFilm();
+    syncAll(true);
+    if (autoplay) startFilm();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function closeReview() {
+    if (modal.hidden) return;
+    modal.classList.remove('open');
+    document.body.classList.remove('review-open');
+    pendingPlay = false;
+    var p = getPlayer();
+    if (p && p.isPlaying()) p.pause();
+    cancelAnimationFrame(rafId);
+    if (document.fullscreenElement === player && document.exitFullscreen) {
+      var pr = document.exitFullscreen();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+    clearTimeout(fsIdleTimer);
+    player.classList.remove('idle');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () { modal.hidden = true; }, 340);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  /* ---- Fullscreen + auto-hiding glass controls ---- */
+  function isFullscreen() { return document.fullscreenElement === player; }
+
+  function wakeControls() {
+    if (!isFullscreen()) return;
+    player.classList.remove('idle');
+    clearTimeout(fsIdleTimer);
+    var p = getPlayer();
+    if (p && p.isPlaying()) {
+      fsIdleTimer = setTimeout(function () { player.classList.add('idle'); }, 2600);
+    }
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen();
+    } else if (player.requestFullscreen) {
+      var pr = player.requestFullscreen();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+  }
+
+  player.addEventListener('mousemove', wakeControls);
+  player.addEventListener('pointerdown', wakeControls);
+  player.addEventListener('touchstart', wakeControls, { passive: true });
+
+  document.addEventListener('fullscreenchange', function () {
+    var fs = isFullscreen();
+    fsBtn.setAttribute('aria-pressed', fs ? 'true' : 'false');
+    clearTimeout(fsIdleTimer);
+    player.classList.remove('idle');
+    if (fs) wakeControls();
+  });
+
+  /* ---- Bindings ---- */
+  if (openBtn) {
+    openBtn.addEventListener('click', function () {
+      var links = document.getElementById('navLinks');
+      var navToggle = document.getElementById('navToggle');
+      if (links) links.classList.remove('open');
+      if (navToggle) { navToggle.classList.remove('active'); navToggle.setAttribute('aria-expanded', 'false'); }
+      openReview(true);
+    });
+  }
+  closeNodes.forEach(function (node) { node.addEventListener('click', closeReview); });
+
+  // Clicking the film (or the start overlay, which sits inside the stage) toggles playback
+  stage.addEventListener('click', function () { togglePlay(); });
+  toggleBtn.addEventListener('click', function () { togglePlay(); });
+  muteBtn.addEventListener('click', function () {
+    var p = getPlayer();
+    if (!p) return;
+    p.setMuted(!p.isMuted());
+    syncAll(true);
+  });
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  seek.addEventListener('input', function () {
+    var p = getPlayer();
+    if (!p) return;
+    seeking = true;
+    var dur = p.duration || 150.0167;
+    var t = (parseFloat(seek.value) / 100) * dur;
+    seek.style.setProperty('--pct', seek.value + '%');
+    curEl.textContent = fmt(t);
+    p.seek(t);
+    syncAll(false);
+  });
+  seek.addEventListener('change', function () { seeking = false; syncAll(true); });
+
+  /* ---- Keyboard: Esc, focus trap, playback shortcuts ---- */
+  function trapFocus(e) {
+    var nodes = dialog.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])');
+    var list = Array.prototype.filter.call(nodes, function (el) {
+      return el.getClientRects().length > 0 && !el.disabled;
+    });
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') {
+      if (isFullscreen()) return; // browser exits fullscreen first
+      e.preventDefault(); closeReview(); return;
+    }
+    if (e.key === 'Tab') { trapFocus(e); return; }
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'BUTTON') return;
+    if (e.key === ' ' || e.key === 'k' || e.key === 'K') { e.preventDefault(); togglePlay(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); nudge(5); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); nudge(-5); }
+    else if (e.key === 'm' || e.key === 'M') { muteBtn.click(); }
+    else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+    else if (e.key === 'Home') { e.preventDefault(); seekFilm(0); }
+    else if (/^[1-8]$/.test(e.key)) { seekFilm(CHAPTERS[parseInt(e.key, 10) - 1]); }
+  });
+
+  /* ---- React to language switches ---- */
+  document.addEventListener('i18n:ready', function () { syncAll(true); });
+  document.addEventListener('i18n:change', function () { syncAll(true); });
+
+  /* ---- Auto-open once per browser session (no autoplay: sound needs a click) ---- */
+  function maybeAutoOpen() {
+    if (autoTriggered || window.location.hash) return;
+    autoTriggered = true;
+    try { if (sessionStorage.getItem(SEEN_KEY)) return; } catch (err) {}
+    openReview(false);
+    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (err) {}
+  }
+  setTimeout(maybeAutoOpen, 900);
+})();

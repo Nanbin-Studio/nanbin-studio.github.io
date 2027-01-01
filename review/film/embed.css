@@ -1,0 +1,10 @@
+/* Embedded mode: the host page (2026 review modal) owns the chrome, controls and fullscreen.
+   The film only renders the 16:9 stage; its own gate, controls and pointer events are disabled.
+   Scoped to :not(.gate-open) so opening the film URL directly still shows its own gate/player. */
+body.embed:not(.gate-open) #app { display: block; padding: 0; gap: 0; }
+body.embed:not(.gate-open) #viewport {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(100vw, 177.7778vh); box-shadow: none; pointer-events: none;
+}
+body.embed:not(.gate-open) #controls,
+body.embed:not(.gate-open) #gate { display: none !important; }

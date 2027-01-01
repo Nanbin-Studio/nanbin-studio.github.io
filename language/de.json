@@ -1,37 +1,29 @@
 {
   "site.title": "Nanbin Studio",
   "site.desc": "Nanbin Studio — Digitaler Produktdesign, Markenstrategie und technologische Innovation.",
-
   "nav.showcase": "Projekte",
-
+  "nav.review": "Rückblick 2026",
   "hero.prev": "Vorherige Folie",
   "hero.next": "Nächste Folie",
   "hero.slide.aria": "Folie {i}",
-
   "showcase.tag": "Portfolio",
   "showcase.title": "Ausgewählte Projekte",
   "showcase.desc": "Jedes Projekt ist unser Qualitätsversprechen",
-
-  "footer.copyright": "© 2026 Nanbin Studio. Alle Rechte vorbehalten.",
-
   "hero.s1.badge": "Außergewöhnliche Kreativität",
   "hero.s1.title": "Mod „Nanbin Create“<br><span class=\"highlight\">Nanbin Create Mod</span>",
   "hero.s1.desc": "Tiefgreifende Optimierung basierend auf der Benutzererfahrung",
   "hero.s1.btn1": "Herunterladen",
   "hero.s1.btn2": "Open Source",
-
   "hero.s2.badge": "Innovative Entwicklung",
   "hero.s2.title": "Mod „Verdant Harvest“<br><span class=\"highlight\">Verdant Harvest</span>",
   "hero.s2.desc": "Tiefe Einblicke in Markttrends und Nutzerbedürfnisse.",
   "hero.s2.btn1": "Herunterladen",
   "hero.s2.btn2": "Quellrepository",
-
   "hero.s3.badge": "Starke Technologie",
   "hero.s3.title": "Nanbin PE System<br><span class=\"highlight\">Ein Windows PE, das Sie versteht</span>",
   "hero.s3.desc": "Jahrelange technische Erfahrung für ein effizientes, stabiles und nutzerfreundliches PE-System.",
   "hero.s3.btn1": "Herunterladen",
   "hero.s3.btn2": "Unterstützen",
-
   "showcase.item1.title": "Minecraft Transit Railway Wiki",
   "showcase.item1.desc": "Eine basierend Minecraft-Transit-Railway System, die real-time Transportinformationen und einfache Verkehrsmethoden bietet.",
   "showcase.item1.tag": "MTR",
@@ -41,12 +33,29 @@
   "showcase.item3.title": "Fake RedStone",
   "showcase.item3.desc": "Tarnt sich als jeder beliebige Block.",
   "showcase.item3.tag": "Redstone",
-
   "footer.desc": "Wir gestalten digitale Erlebnisse neu - mit Kreativität und Technologie. Nanbin Studio — Kreativstudio für nachhaltigen Markennutzen.",
   "footer.col.about": "Über uns",
   "footer.col.contact": "Kontakt",
   "footer.about.intro": "Studio-Vorstellung",
   "footer.about.join": "Mitmachen",
   "footer.about.news": "Neuigkeiten",
-  "footer.about.privacy": "Datenschutz"
+  "footer.about.privacy": "Datenschutz",
+  "review.badge": "2026 IN REVIEW",
+  "review.title": "Jahresrückblick 2026",
+  "review.film": "BITE! 咬合力",
+  "review.filmSub": "NCM-Jahresschienenbericht 2026",
+  "review.desc": "Das 2026er-Schaufensterfilmchen von Nanbin Create Mod: sieben Kapitel in einem Stück. Jedes Detail festhalten und die Gleise zur nächsten Station legen.",
+  "review.stat.commits": "Commits",
+  "review.stat.added": "Zeilen hinzugefügt",
+  "review.stat.net": "Netto-Zeilen",
+  "review.note": "Fan-Produktion. Die Rechte an Musik und Liedtext liegen bei den jeweiligen Rechteinhabern.",
+  "review.play": "Abspielen",
+  "review.replay": "Erneut abspielen",
+  "review.pause": "Pause",
+  "review.mute": "Stummschalten",
+  "review.unmute": "Ton an",
+  "review.fullscreen": "Vollbild",
+  "review.close": "Schließen",
+  "review.seek": "Wiedergabefortschritt",
+  "review.videoAria": "Jahresrückblick-Video 2026"
 }
