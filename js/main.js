@@ -414,6 +414,17 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   var openBtn = document.getElementById('reviewOpen');
   var closeNodes = modal.querySelectorAll('[data-review-close]');
 
+  /* ---- Availability window: after 2027-02-16 23:59:59 (UTC+8) the review is
+     retired. Hide the nav entry, skip auto-open and never load the film. ---- */
+  var expired = window.NCM_REVIEW_EXPIRED
+    ? window.NCM_REVIEW_EXPIRED()
+    : Date.now() > 1802793599000;
+  if (expired) {
+    document.documentElement.classList.add('review-expired');
+    if (openBtn) { openBtn.hidden = true; openBtn.setAttribute('aria-hidden', 'true'); }
+    return;
+  }
+
   var CHAPTERS = [0, 17.49, 32.80, 43.67, 59.00, 77.86, 92.52, 119.02, 147.00];
   var SEEN_KEY = 'ncm-review-2026-seen';
   var FALLBACK = {

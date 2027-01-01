@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="preview.css">
   <link rel="stylesheet" href="embed.css">
+  <script src="../../js/review-expiry.js?v=1"></script>
+  <script>if (window.NCM_REVIEW_EXPIRED && window.NCM_REVIEW_EXPIRED()) document.documentElement.classList.add('review-expired');</script>
 </head>
 <body class="embed">
 <div id="app">
@@ -384,6 +386,14 @@
     <button id="btnMute" class="ctrl-btn text-btn" type="button" aria-label="静音">静音</button>
     <button id="btnFull" class="ctrl-btn text-btn" type="button" aria-label="全屏">全屏</button>
   </div>
+</div>
+
+<div id="expired" role="alert">
+  <p class="expired-kicker">NCM · 2026 IN REVIEW</p>
+  <h1 class="expired-title">2026 年度回顾已结束</h1>
+  <p class="expired-desc">《BITE! 咬合力》的放映已于 2027 年 2 月 16 日 23:59 结束，感谢收看。</p>
+  <p class="expired-desc en">This year-in-review has ended. Thanks for watching.</p>
+  <a class="expired-link" href="../../">返回 nanbin.xyz</a>
 </div>
 
 <audio id="bgm" preload="auto">

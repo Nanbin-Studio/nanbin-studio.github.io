@@ -425,6 +425,8 @@ button { font-family: inherit; }
 }
 .nav-review:hover { background: var(--color-brand); border-color: var(--color-brand); color: #FFFFFF; }
 .nav-review-dot { width: 6px; height: 6px; border-radius: 1px; background: currentColor; }
+/* Availability window: once the 2026 review expires its entry is removed from the nav */
+.review-expired .nav-review { display: none !important; }
 
 /* ============================================================
    2026 Year in Review modal - flat surface + glass accents,

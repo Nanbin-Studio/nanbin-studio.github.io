@@ -1346,6 +1346,18 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* availability window: after 2027-02-16 23:59:59 (UTC+8) the film is  */
+  /* retired. Skip init, expose no player, keep the retired notice.      */
+  /* ------------------------------------------------------------------ */
+  const expired = window.NCM_REVIEW_EXPIRED
+    ? window.NCM_REVIEW_EXPIRED()
+    : Date.now() > 1802793599000;
+  if (expired) {
+    document.documentElement.classList.add('review-expired');
+    return;
+  }
+
+  /* ------------------------------------------------------------------ */
   /* embed bridge: lets the host page (2026 review modal) drive playback */
   /* ------------------------------------------------------------------ */
   window.NCMPlayer = {

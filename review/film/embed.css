@@ -8,3 +8,35 @@ body.embed:not(.gate-open) #viewport {
 }
 body.embed:not(.gate-open) #controls,
 body.embed:not(.gate-open) #gate { display: none !important; }
+
+/* Retired state: once the availability window closes (see js/review-expiry.js)
+   the film is not initialised and a static notice replaces it, both on the
+   direct URL and on ?embed=1. */
+#expired { display: none; }
+html.review-expired #app,
+html.review-expired #bgm { display: none !important; }
+html.review-expired #expired {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; padding: 32px 24px;
+  text-align: center; background: #000; color: var(--white);
+}
+.expired-kicker {
+  font-size: 12px; font-weight: 400; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--red);
+}
+.expired-title {
+  font-size: clamp(26px, 5vw, 52px); font-weight: 700; line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.expired-desc {
+  max-width: 44em; font-size: 15px; font-weight: 300; line-height: 1.8;
+  color: var(--dim);
+}
+.expired-desc.en { font-size: 13px; letter-spacing: .02em; color: var(--gray); }
+.expired-link {
+  display: inline-block; margin-top: 10px; padding: 10px 22px;
+  font-size: 14px; font-weight: 400; letter-spacing: .04em;
+  color: var(--white); text-decoration: none; border: 1px solid var(--line);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.expired-link:hover { background: var(--white); color: #000; border-color: var(--white); }
