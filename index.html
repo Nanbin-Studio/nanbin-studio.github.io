@@ -6,7 +6,7 @@
   <meta name="description" content="Nanbin Studio" data-i18n-content="site.desc">
   <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
   <title data-i18n="site.title">Nanbin工作室</title>
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <script src="js/review-expiry.js?v=1"></script>
   <script>if (window.NCM_REVIEW_EXPIRED && window.NCM_REVIEW_EXPIRED()) document.documentElement.classList.add('review-expired');</script>
 </head>
@@ -117,27 +117,28 @@
 
       <div class="review-body">
         <div class="review-player" id="reviewPlayer">
-          <div class="review-stage" id="reviewStage">
+          <div class="review-stage is-loading" id="reviewStage">
             <iframe id="reviewFrame" class="review-frame" data-src="review/film/index.html?embed=1" title="BITE! 咬合力 — NCM 2026 年度轨道报告" allow="autoplay; fullscreen" tabindex="-1"></iframe>
             <div class="review-loading" id="reviewLoading" aria-hidden="true"><i></i></div>
             <button class="review-start" id="reviewStart" type="button" aria-label="播放" data-i18n-attr="aria-label:review.play">
               <span class="review-start-icon" aria-hidden="true">
                 <svg class="icon-play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
                 <svg class="icon-replay" viewBox="0 0 24 24" focusable="false"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg>
+                <svg class="icon-spin" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg>
               </span>
               <span class="review-start-label">
                 <span id="reviewStartText">播放</span>
-                <i>02:30</i>
+                <i id="reviewStartMeta">02:30</i>
               </span>
             </button>
           </div>
           <div class="review-controls">
-            <button class="review-ctl" id="reviewToggle" type="button" aria-label="播放" data-i18n-attr="aria-label:review.play">
+            <button class="review-ctl" id="reviewToggle" type="button" aria-label="播放" data-i18n-attr="aria-label:review.play" disabled>
               <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
               <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13M16 5.5v13"/></svg>
             </button>
             <div class="review-progress">
-              <input type="range" id="reviewSeek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" data-i18n-attr="aria-label:review.seek">
+              <input type="range" id="reviewSeek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" data-i18n-attr="aria-label:review.seek" disabled>
             </div>
             <span class="review-time"><span id="reviewCurrent">00:00</span><i>/</i><span id="reviewDuration">02:30</span></span>
             <button class="review-ctl" id="reviewMute" type="button" aria-label="静音" aria-pressed="false" data-i18n-attr="aria-label:review.mute">
@@ -175,7 +176,7 @@
   </div>
 
   <script src="js/data.js?v=8"></script>
-  <script src="js/i18n.js?v=7"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 </html>

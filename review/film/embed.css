@@ -40,3 +40,11 @@ html.review-expired #expired {
   transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
 .expired-link:hover { background: var(--white); color: #000; border-color: var(--white); }
+
+/* Preload gate (delivery.js): the film cannot start until every asset is in.
+   The gate button itself carries the live percentage while loading. */
+html.film-loading .gate-play,
+html.film-loading .gate-quick button { opacity: .55; cursor: progress; }
+html.film-loading .gate-quick button { pointer-events: none; }
+html.film-error .gate-play { background: var(--red); color: #fff; border-color: var(--red); }
+html.film-error .gate-play small { color: rgba(255, 255, 255, .85); }

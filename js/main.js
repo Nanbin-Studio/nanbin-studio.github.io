@@ -405,6 +405,7 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   var loading = document.getElementById('reviewLoading');
   var startBtn = document.getElementById('reviewStart');
   var startText = document.getElementById('reviewStartText');
+  var startMeta = document.getElementById('reviewStartMeta');
   var toggleBtn = document.getElementById('reviewToggle');
   var muteBtn = document.getElementById('reviewMute');
   var fsBtn = document.getElementById('reviewFullscreen');
@@ -429,7 +430,8 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   var SEEN_KEY = 'ncm-review-2026-seen';
   var FALLBACK = {
     'review.play': '播放', 'review.replay': '重播', 'review.pause': '暂停',
-    'review.mute': '静音', 'review.unmute': '取消静音'
+    'review.mute': '静音', 'review.unmute': '取消静音',
+    'review.loading': '加载中 {p}%', 'review.loadError': '加载失败', 'review.retry': '点击重试'
   };
   var lastFocus = null;
   var closeTimer = null;
@@ -437,12 +439,25 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   var rafId = null;
   var seeking = false;
   var pendingPlay = false;
+  var autoplayIntent = false;
   var autoTriggered = false;
   var lastStateKey = '';
+  var lastMotionKey = '';
 
   function label(key) {
     var text = window.t ? window.t(key) : key;
     return (text === key && FALLBACK[key]) ? FALLBACK[key] : text;
+  }
+
+  function loadLabel(key, params) {
+    var text = window.t ? window.t(key, params) : key;
+    if (text === key && FALLBACK[key]) {
+      text = FALLBACK[key];
+      if (params) Object.keys(params).forEach(function (k) {
+        text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), params[k]);
+      });
+    }
+    return text;
   }
 
   function fmt(sec) {
@@ -462,14 +477,27 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
 
   function loadFilm() {
     if (frame.getAttribute('src')) return;
-    if (loading) loading.hidden = false;
+    if (loading) {
+      loading.hidden = false;
+      loading.classList.remove('is-determinate');
+      loading.style.removeProperty('--pct');
+    }
     frame.src = frame.getAttribute('data-src');
   }
 
   frame.addEventListener('load', function () {
-    if (loading) loading.hidden = true;
+    // The iframe document is in, but the film has not finished preloading its
+    // assets (delivery.js). The frame loop starts playback only once the film
+    // reports every asset ready - never before.
+    if (!getPlayer()) {
+      if (loading) loading.hidden = true;
+      stage.classList.remove('is-loading');
+      stage.classList.add('load-error');
+      if (startText) startText.textContent = loadLabel('review.loadError');
+      if (startMeta) startMeta.textContent = loadLabel('review.retry');
+      return;
+    }
     syncAll(true);
-    if (pendingPlay) { pendingPlay = false; startFilm(); }
   });
 
   /* ---- Player state -> UI ---- */
@@ -480,30 +508,67 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
     var t = p.getTime() || 0;
     var started = !!p.isStarted();
     var playing = !!p.isPlaying();
+    var load = p.getLoad ? p.getLoad() : null;
     return {
       dur: dur, t: t, started: started, playing: playing,
       ended: started && !playing && t >= dur - 0.05,
-      muted: !!p.isMuted()
+      muted: !!p.isMuted(),
+      ready: load ? !!load.ready : true,
+      loadError: load ? !!load.error : false,
+      loadPercent: load ? (load.percent || 0) : 100,
+      loadPhase: load ? load.phase : 'ready'
     };
   }
 
   function renderState(s, force) {
     if (!s) return;
-    var key = (s.started ? 's' : '-') + (s.playing ? 'p' : '-') + (s.ended ? 'e' : '-') + (s.muted ? 'm' : '-');
+    var loadKey = s.ready ? 'r' : (s.loadError ? 'e' : 'l');
+    var motionKey = (s.started ? 's' : '-') + (s.playing ? 'p' : '-') + (s.ended ? 'e' : '-');
+    var key = loadKey + motionKey + (s.muted ? 'm' : '-');
     if (force || key !== lastStateKey) {
-      var stateChanged = key.slice(0, 3) !== lastStateKey.slice(0, 3);
+      var stateChanged = motionKey !== lastMotionKey;
+      lastMotionKey = motionKey;
       lastStateKey = key;
+      stage.classList.toggle('is-loading', !s.ready && !s.loadError);
+      stage.classList.toggle('load-error', !s.ready && s.loadError);
       stage.classList.toggle('started', s.started);
       stage.classList.toggle('ended', s.ended);
+      toggleBtn.disabled = !s.ready;
+      seek.disabled = !s.ready;
       toggleBtn.classList.toggle('is-playing', s.playing && !s.ended);
       toggleBtn.setAttribute('aria-label', label(s.playing ? 'review.pause' : (s.ended ? 'review.replay' : 'review.play')));
-      var startKey = s.ended ? 'review.replay' : 'review.play';
-      startBtn.setAttribute('aria-label', label(startKey));
-      if (startText) startText.textContent = label(startKey);
       muteBtn.classList.toggle('is-muted', s.muted);
       muteBtn.setAttribute('aria-pressed', s.muted ? 'true' : 'false');
       muteBtn.setAttribute('aria-label', label(s.muted ? 'review.unmute' : 'review.mute'));
+      if (!s.ready) {
+        var pendingLabel = s.loadError
+          ? loadLabel('review.loadError')
+          : loadLabel('review.loading', { p: s.loadPercent });
+        startBtn.setAttribute('aria-label', pendingLabel);
+        if (startText) startText.textContent = pendingLabel;
+        if (startMeta) startMeta.textContent = s.loadError ? loadLabel('review.retry') : fmt(s.dur);
+      } else {
+        var startKey = s.ended ? 'review.replay' : 'review.play';
+        startBtn.setAttribute('aria-label', label(startKey));
+        if (startText) startText.textContent = label(startKey);
+        if (startMeta) startMeta.textContent = fmt(s.dur);
+      }
       if (stateChanged && isFullscreen()) wakeControls();
+    }
+    if (loading) {
+      if (s.ready || s.loadError) {
+        loading.hidden = true;
+      } else {
+        loading.hidden = false;
+        loading.classList.add('is-determinate');
+        loading.style.setProperty('--pct', Math.max(3, s.loadPercent) + '%');
+      }
+    }
+    if (!s.ready && !s.loadError) {
+      // Percentage changes every few frames while assets stream in.
+      var loadingText = loadLabel('review.loading', { p: s.loadPercent });
+      if (startText && startText.textContent !== loadingText) startText.textContent = loadingText;
+      startBtn.setAttribute('aria-label', loadingText);
     }
     if (!seeking) {
       var pct = s.started ? Math.min(100, (s.t / s.dur) * 100) : 0;
@@ -528,6 +593,14 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   function startFilm() {
     var p = getPlayer();
     if (!p) { pendingPlay = true; loadFilm(); return; }
+    var s = snapshot();
+    if (s && !s.ready) {
+      // Preload still running (or failed): remember the intent, never start early.
+      if (s.loadError) { if (p.retry) p.retry(); autoplayIntent = true; }
+      else pendingPlay = true;
+      syncAll(true);
+      return;
+    }
     if (!p.isStarted() || p.getTime() >= (p.duration || 150.0167) - 0.05) p.start(0);
     else p.resume();
     syncAll(true);
@@ -535,7 +608,25 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
 
   function togglePlay() {
     var p = getPlayer();
-    if (!p) { pendingPlay = true; loadFilm(); return; }
+    if (!p) {
+      // Iframe document still loading: remember the intent, never reload it.
+      if (stage.classList.contains('load-error') && frame.getAttribute('src')) {
+        if (loading) loading.hidden = false;
+        stage.classList.remove('load-error');
+        frame.src = frame.getAttribute('data-src');
+      } else {
+        pendingPlay = true;
+        loadFilm();
+      }
+      return;
+    }
+    var s = snapshot();
+    if (s && !s.ready) {
+      if (s.loadError) { if (p.retry) p.retry(); }
+      else pendingPlay = true;
+      syncAll(true);
+      return;
+    }
     if (!p.isStarted()) p.start(0);
     else if (p.isPlaying()) p.pause();
     else if (p.getTime() >= (p.duration || 150.0167) - 0.04) p.start(0);
@@ -546,6 +637,8 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   function seekFilm(t) {
     var p = getPlayer();
     if (!p) return;
+    var s = snapshot();
+    if (s && !s.ready) return;
     p.seek(Math.max(0, Math.min((p.duration || 150.0167) - 0.02, t)));
     syncAll(true);
   }
@@ -559,7 +652,14 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   /* ---- Frame loop while the modal is open ---- */
   function loop() {
     if (modal.hidden) return;
-    syncAll(false);
+    var s = snapshot();
+    renderState(s, false);
+    // Playback starts here - only after the film reports every asset loaded.
+    if (s && s.ready && !s.started && (pendingPlay || autoplayIntent)) {
+      pendingPlay = false;
+      autoplayIntent = false;
+      startFilm();
+    }
     rafId = requestAnimationFrame(loop);
   }
 
@@ -587,6 +687,7 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
     modal.classList.remove('open');
     document.body.classList.remove('review-open');
     pendingPlay = false;
+    autoplayIntent = false;
     var p = getPlayer();
     if (p && p.isPlaying()) p.pause();
     cancelAnimationFrame(rafId);
@@ -661,6 +762,8 @@ console.log('%c Nanbin Studio %c Reshaping digital experiences with creativity a
   seek.addEventListener('input', function () {
     var p = getPlayer();
     if (!p) return;
+    var s = snapshot();
+    if (s && !s.ready) return;
     seeking = true;
     var dur = p.duration || 150.0167;
     var t = (parseFloat(seek.value) / 100) * dur;

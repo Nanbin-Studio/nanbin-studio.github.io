@@ -8,7 +8,7 @@
   <meta name="description" content="Nanbin Create Mod 2026 年度轨道报告：Metro 直角版式、3D 运镜与音乐卡点的 HTML 动态影片。">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="preview.css">
-  <link rel="stylesheet" href="embed.css">
+  <link rel="stylesheet" href="embed.css?v=2">
   <script src="../../js/review-expiry.js?v=1"></script>
   <script>if (window.NCM_REVIEW_EXPIRED && window.NCM_REVIEW_EXPIRED()) document.documentElement.classList.add('review-expired');</script>
 </head>
@@ -53,8 +53,8 @@
                     <div class="type-row"><span class="k">STATE</span><span class="typed" data-start="3.22" data-dur="0.26" data-text="BUILDING"></span></div>
                   </div>
                 </div>
-                <div class="s0-photo p1" id="s0Photo1"><img src="assets/images/hero_concourses.webp" alt="南滨站厅"></div>
-                <div class="s0-photo p2" id="s0Photo2"><img src="assets/images/shot_07_roof_detail.webp" alt="车站细节"></div>
+                <div class="s0-photo p1" id="s0Photo1"><img data-src="assets/images/hero_concourses.webp" alt="南滨站厅"></div>
+                <div class="s0-photo p2" id="s0Photo2"><img data-src="assets/images/shot_07_roof_detail.webp" alt="车站细节"></div>
               </div>
             </div>
           </section>
@@ -73,7 +73,7 @@
                   <div class="s1-side"></div>
                   <div class="s1-frame">
                     <div class="media-bar"><span>[ REC ] PLATFORM 07</span><span>06:40</span></div>
-                    <div class="media-body"><video id="vid-s1" class="clip" src="assets/clips/clip_platform_doors.mp4" muted loop playsinline preload="auto" data-voffset="0"></video></div>
+                    <div class="media-body"><video id="vid-s1" class="clip" data-src="assets/clips/clip_platform_doors.mp4" muted loop playsinline preload="auto" data-voffset="0"></video></div>
                     <div class="media-bar foot"><span>DAILY SERVICE</span><span>NCM / 2026</span></div>
                   </div>
                   <div class="s1-sign"><span>→</span><b>站台<br>PLATFORM</b></div>
@@ -96,7 +96,7 @@
                 <div class="s2-portal" id="s2Portal">
                   <div class="s2-ghost"></div>
                   <div class="s2-frame">
-                    <video id="vid-s2" class="clip" src="assets/clips/clip_station_sunset.mp4" muted loop playsinline preload="auto" data-voffset="0.8"></video>
+                    <video id="vid-s2" class="clip" data-src="assets/clips/clip_station_sunset.mp4" muted loop playsinline preload="auto" data-voffset="0.8"></video>
                     <div class="s2-fbar top"><span>NCM-02 / 少年线</span><span>NO RUSH</span></div>
                     <div class="s2-fbar bottom"><span>16:40 / 日落之后</span><span>→ 继续向前</span></div>
                   </div>
@@ -120,10 +120,10 @@
                 <div class="s3-head"><span>MON / 01</span><span class="line"></span><span>TUE / 02</span></div>
                 <div class="s3-grid" id="s3Grid">
                   <div class="s3-cut" id="s3Cut"></div>
-                  <div class="s3-tile t1"><img src="assets/images/shot_05_fare_gates.webp" alt=""></div>
-                  <div class="s3-tile t2"><img src="assets/images/shot_04_loop_sign.webp" alt=""></div>
-                  <div class="s3-tile t3"><img src="assets/images/shot_01_entrance.webp" alt=""></div>
-                  <div class="s3-tile t4"><img src="assets/images/shot_02_train_platform.webp" alt=""></div>
+                  <div class="s3-tile t1"><img data-src="assets/images/shot_05_fare_gates.webp" alt=""></div>
+                  <div class="s3-tile t2"><img data-src="assets/images/shot_04_loop_sign.webp" alt=""></div>
+                  <div class="s3-tile t3"><img data-src="assets/images/shot_01_entrance.webp" alt=""></div>
+                  <div class="s3-tile t4"><img data-src="assets/images/shot_02_train_platform.webp" alt=""></div>
                 </div>
               </div>
             </div>
@@ -145,11 +145,11 @@
                 <div class="s4-stack" id="s4Stack">
                   <div class="s4-back"></div>
                   <div class="s4-main" id="s4Main">
-                    <img class="s4-img i1" src="assets/images/hero_concourses.webp" alt="">
-                    <img class="s4-img i2" src="assets/images/shot_08_station_hall.webp" alt="">
-                    <img class="s4-img i3" src="assets/images/hero_autumn_train.webp" alt="">
+                    <img class="s4-img i1" data-src="assets/images/hero_concourses.webp" alt="">
+                    <img class="s4-img i2" data-src="assets/images/shot_08_station_hall.webp" alt="">
+                    <img class="s4-img i3" data-src="assets/images/hero_autumn_train.webp" alt="">
                   </div>
-                  <div class="s4-mini" id="s4Mini"><img src="assets/images/shot_04_loop_sign.webp" alt=""></div>
+                  <div class="s4-mini" id="s4Mini"><img data-src="assets/images/shot_04_loop_sign.webp" alt=""></div>
                   <div class="s4-redbar" id="s4Redbar"></div>
                 </div>
               </div>
@@ -160,8 +160,8 @@
           <section class="scene s5" id="s5" data-scene="s5">
             <div class="cam" id="cam5">
               <div class="s5-bg">
-                <img class="s5-img a" id="s5BgA" src="assets/images/hero_concourses.webp" alt="">
-                <img class="s5-img b" id="s5BgB" src="assets/images/hero_autumn_train.webp" alt="">
+                <img class="s5-img a" id="s5BgA" data-src="assets/images/hero_concourses.webp" alt="">
+                <img class="s5-img b" id="s5BgB" data-src="assets/images/hero_autumn_train.webp" alt="">
               </div>
               <div class="s5-left">
                 <div class="chap"><span class="chap-no">05</span><span class="chap-name">风景线</span><span class="chap-en">SCENERY</span></div>
@@ -172,9 +172,9 @@
                 <div class="s5-block b5" id="s5B5"><h2>好用的东西，<br>也会好看。</h2></div>
               </div>
               <div class="s5-strip" id="s5Strip">
-                <div class="s5-card c1"><video id="vid-s5" class="clip" src="assets/clips/clip_platform_pan.mp4" muted loop playsinline preload="auto" data-voffset="0"></video></div>
-                <div class="s5-card c2"><img src="assets/images/shot_04_loop_sign.webp" alt=""></div>
-                <div class="s5-card c3"><img src="assets/images/shot_03_psd_doors.webp" alt=""></div>
+                <div class="s5-card c1"><video id="vid-s5" class="clip" data-src="assets/clips/clip_platform_pan.mp4" muted loop playsinline preload="auto" data-voffset="0"></video></div>
+                <div class="s5-card c2"><img data-src="assets/images/shot_04_loop_sign.webp" alt=""></div>
+                <div class="s5-card c3"><img data-src="assets/images/shot_03_psd_doors.webp" alt=""></div>
               </div>
             </div>
           </section>
@@ -243,8 +243,8 @@
                   <h2>说到，<br><span class="inline-red">做到。</span></h2>
                   <p>我赶时间，但从不省步骤。</p>
                 </div>
-                <div class="sa-main" id="saMain"><img src="assets/images/hero_concourses.webp" alt=""></div>
-                <div class="sa-small" id="saSmall"><img src="assets/images/shot_04_loop_sign.webp" alt=""></div>
+                <div class="sa-main" id="saMain"><img data-src="assets/images/hero_concourses.webp" alt=""></div>
+                <div class="sa-small" id="saSmall"><img data-src="assets/images/shot_04_loop_sign.webp" alt=""></div>
               </article>
               <article class="shot s7-b" data-shot="b">
                 <div class="sb-copy">
@@ -252,10 +252,10 @@
                   <div class="sb-block a" id="sbA"><h2>别催。</h2><p>慢一点，是为了做对。</p></div>
                   <div class="sb-block b" id="sbB"><h2>需要的时候，<br>我们就在。</h2></div>
                 </div>
-                <div class="sb-photo" id="sbPhoto"><img src="assets/images/shot_06_station_totem.webp" alt=""></div>
+                <div class="sb-photo" id="sbPhoto"><img data-src="assets/images/shot_06_station_totem.webp" alt=""></div>
               </article>
               <article class="shot s7-c" data-shot="c">
-                <div class="sc-bg"><img id="scBg" src="assets/images/hero_autumn_train.webp" alt=""></div>
+                <div class="sc-bg"><img id="scBg" data-src="assets/images/hero_autumn_train.webp" alt=""></div>
                 <div class="sc-panel">
                   <div class="chap"><span class="chap-no">07</span><span class="chap-name">终章</span><span class="chap-en">KEEP IT FUN</span></div>
                   <div class="sc-block a" id="scA"><h2>从西南的轨道出发。</h2></div>
@@ -269,10 +269,10 @@
                   <div class="sd-block b" id="sdB"><h2>你好，<br>这里是南滨。</h2></div>
                 </div>
                 <div class="sd-grid" id="sdGrid">
-                  <div class="sd-tile"><img src="assets/images/shot_01_entrance.webp" alt=""></div>
-                  <div class="sd-tile"><img src="assets/images/shot_03_psd_doors.webp" alt=""></div>
-                  <div class="sd-tile"><img src="assets/images/shot_05_fare_gates.webp" alt=""></div>
-                  <div class="sd-tile"><img src="assets/images/shot_08_station_hall.webp" alt=""></div>
+                  <div class="sd-tile"><img data-src="assets/images/shot_01_entrance.webp" alt=""></div>
+                  <div class="sd-tile"><img data-src="assets/images/shot_03_psd_doors.webp" alt=""></div>
+                  <div class="sd-tile"><img data-src="assets/images/shot_05_fare_gates.webp" alt=""></div>
+                  <div class="sd-tile"><img data-src="assets/images/shot_08_station_hall.webp" alt=""></div>
                 </div>
               </article>
               <article class="shot s7-e" data-shot="e">
@@ -282,8 +282,8 @@
                   <p>下一站见。</p>
                 </div>
               <div class="se-mark" id="seMark">
-                  <div class="se-tile f1"><img src="assets/images/shot_08_station_hall.webp" alt=""></div>
-                  <div class="se-tile f2"><img src="assets/images/shot_02_train_platform.webp" alt=""></div>
+                  <div class="se-tile f1"><img data-src="assets/images/shot_08_station_hall.webp" alt=""></div>
+                  <div class="se-tile f2"><img data-src="assets/images/shot_02_train_platform.webp" alt=""></div>
                   <span>NCM</span>
               </div>
               </article>
@@ -397,10 +397,11 @@
 </div>
 
 <audio id="bgm" preload="auto">
-  <source src="assets/audio/bite.m4a" type="audio/mp4">
+  <source data-src="assets/audio/bite.m4a" type="audio/mp4">
 </audio>
 
 <script src="data/runtime_data.js"></script>
-<script src="preview.js"></script>
+<script src="delivery.js?v=1"></script>
+<script src="preview.js?v=3"></script>
 </body>
 </html>

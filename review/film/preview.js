@@ -1011,6 +1011,49 @@
     document.body.classList.toggle('gate-open', open);
   }
 
+  /* ------------------------------------------------------------------ */
+  /* content preload gate (delivery.js): nothing plays until every asset */
+  /* has been downloaded and decoded                                     */
+  /* ------------------------------------------------------------------ */
+  const preload = window.NCMPreload || null;
+  const gatePlayBtn = $('#gatePlay');
+  const gatePlayHtml = gatePlayBtn ? gatePlayBtn.innerHTML : '';
+  let gateMode = '';
+
+  function filmReady() { return state.capture || !preload || preload.state.ready; }
+
+  function syncLoadUI() {
+    if (!preload || state.capture) return;
+    const s = preload.state;
+    const root = document.documentElement;
+    root.classList.toggle('film-loading', s.phase === 'loading' || s.phase === 'idle');
+    root.classList.toggle('film-error', s.phase === 'error');
+    root.classList.toggle('film-ready', s.phase === 'ready');
+    if (!gatePlayBtn) return;
+    if (s.phase === 'ready') {
+      if (gateMode !== 'ready') { gatePlayBtn.innerHTML = gatePlayHtml; gateMode = 'ready'; }
+    } else if (s.phase === 'error') {
+      if (gateMode !== 'error') {
+        gatePlayBtn.innerHTML = '<span class="ico-play"></span><b>加载失败</b><small>点击重试</small>';
+        gateMode = 'error';
+      }
+    } else {
+      if (gateMode !== 'loading') {
+        gatePlayBtn.innerHTML = '<span class="ico-play"></span><b>加载中</b><small>0%</small>';
+        gateMode = 'loading';
+      }
+      const small = gatePlayBtn.querySelector('small');
+      if (small) small.textContent = s.percent + '%';
+    }
+  }
+
+  function beginPreload() {
+    if (!preload) return;
+    preload.onUpdate(syncLoadUI);
+    syncLoadUI();
+    preload.start();
+  }
+
   function safeSetAudio(t) {
     if (audio.readyState >= 1) {
       try { audio.currentTime = Math.max(0, Math.min(AUDIO_DUR - 0.005, t)); } catch (e) {}
@@ -1018,6 +1061,7 @@
   }
 
   function startPlayback(at = 0) {
+    if (!filmReady()) return false;
     at = clamp(at, 0, DUR - 0.02);
     if (at >= DUR - 0.04) at = 0;
     setGate(false);
@@ -1040,6 +1084,7 @@
     }
     render(at);
     updatePlayButton();
+    return true;
   }
 
   function pausePlayback() {
@@ -1052,7 +1097,8 @@
   }
 
   function resumePlayback() {
-    if (state.t >= DUR - 0.04) { startPlayback(0); return; }
+    if (!filmReady()) return false;
+    if (state.t >= DUR - 0.04) { return startPlayback(0); }
     state.playing = true;
     state.anchorT = state.t;
     state.anchorPerf = performance.now();
@@ -1069,6 +1115,7 @@
   }
 
   function togglePlayback() {
+    if (!filmReady()) return;
     if (!state.started || !gate.classList.contains('hidden')) {
       if (gate.classList.contains('hidden')) return;
       startPlayback(0);
@@ -1080,6 +1127,7 @@
   }
 
   function seekTo(nt, fromUser = false) {
+    if (!filmReady()) return;
     nt = clamp(nt, 0, DUR - 0.001);
     if (!state.started) {
       // A scrub before the gate is dismissed is treated as starting there.
@@ -1119,8 +1167,17 @@
   }
 
   function attachEvents() {
-    $('#gatePlay').addEventListener('click', () => startPlayback(0));
-    $$('.gate-quick button').forEach(b => b.addEventListener('click', () => startPlayback(parseFloat(b.dataset.start) || 0)));
+    $('#gatePlay').addEventListener('click', () => {
+      if (preload && !state.capture) {
+        if (preload.state.phase === 'error') { preload.retry(); return; }
+        if (!preload.state.ready) return;
+      }
+      startPlayback(0);
+    });
+    $$('.gate-quick button').forEach(b => b.addEventListener('click', () => {
+      if (!filmReady()) return;
+      startPlayback(parseFloat(b.dataset.start) || 0);
+    }));
     btnPlay.addEventListener('click', togglePlayback);
     btnMute.addEventListener('click', () => {
       state.muted = !state.muted;
@@ -1272,6 +1329,7 @@
     attachEvents();
     updatePlayButton();
     fit();
+    beginPreload();
     state.anchorT = 0;
     state.anchorPerf = performance.now();
 
@@ -1318,9 +1376,12 @@
     };
 
     window.__ready = (async () => {
+      try { if (preload) await preload.start(); } catch (e) {}
       try {
-        await document.fonts.load('600 54px "NCM Source Han Serif"');
-        await document.fonts.load('700 54px "NCM Source Han Serif"');
+        const lyricFam = getComputedStyle($('#lyricText') || document.body).fontFamily || '';
+        const want = lyricFam.indexOf('NCM Source Han Serif CDN') >= 0 ? '"NCM Source Han Serif CDN"' : '"NCM Source Han Serif"';
+        await document.fonts.load('600 54px ' + want);
+        await document.fonts.load('700 54px ' + want);
         await document.fonts.ready;
       } catch (e) {}
       const imgs = $$('img');
@@ -1372,7 +1433,17 @@
     resume: () => resumePlayback(),
     toggle: () => togglePlayback(),
     seek: t => seekTo(t, true),
-    setMuted: m => { state.muted = !!m; audio.muted = !!m; }
+    setMuted: m => { state.muted = !!m; audio.muted = !!m; },
+    getLoad: () => {
+      if (!preload) return { ready: true, phase: 'ready', error: false, percent: 100, failed: [], source: 'local' };
+      const ls = preload.state;
+      return {
+        ready: !!ls.ready, phase: ls.phase, error: !!ls.error, percent: ls.percent,
+        done: ls.done, count: ls.count, loadedBytes: ls.loadedBytes, totalBytes: ls.totalBytes,
+        failed: ls.failed.slice(), source: ls.source
+      };
+    },
+    retry: () => (preload ? preload.retry() : Promise.resolve(true))
   };
 
   // background playhead: always runs (cheap when paused) so the player is ready
